@@ -1,0 +1,18 @@
+groups:
+  - name: test
+    rules:
+      - alert: HighCPUWarning
+        expr: cpu_usage > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU warning"
+
+      - alert: HighCPUCritical
+        expr: cpu_usage > 90
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CPU critical"
