@@ -3,7 +3,7 @@ import os
 
 
 def load_yaml_file(file_path):
-    with open(file_path, 'r') as f:
+    with open(file_path, 'r', encoding='utf-8') as f:
         return yaml.safe_load(f)
 
 

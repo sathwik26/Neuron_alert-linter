@@ -1,6 +1,7 @@
 groups:
   - name: test
     rules:
+      # ✅ Relationship + proper alert
       - alert: HighCPUWarning
         expr: cpu_usage > 80
         for: 2m
@@ -16,3 +17,27 @@ groups:
           severity: critical
         annotations:
           summary: "CPU critical"
+
+      # ❌ Aggressive alert (flapping)
+      - alert: InstantCPUAlert
+        expr: cpu_usage > 85
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU spike"
+
+      # ❌ Missing metadata
+      - alert: DiskFull
+        expr: disk_usage{instance="server1"} > 80
+        labels:
+          severity: warning
+        annotations:
+          description: "Disk filling up"
+
+      # ❌ Missing severity + broad selector
+      - alert: MemoryLeak
+        expr: memory_usage > 95
+        for: 1m
+        annotations:
+          summary: "Memory leak detected"
