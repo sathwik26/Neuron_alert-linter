@@ -1,1 +1,0 @@
-# Neuron_alert-linter
